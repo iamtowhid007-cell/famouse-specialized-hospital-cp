@@ -1,0 +1,1529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Famous Specialized Hospital & Trauma Center</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+  :root {
+    --orange: #FF6B00;
+    --orange-light: #FF8C3A;
+    --orange-dark: #D95A00;
+    --navy: #1A2B4A;
+    --navy-light: #243660;
+    --white: #FFFFFF;
+    --gray-50: #F8FAFC;
+    --gray-100: #F1F5F9;
+    --gray-200: #E2E8F0;
+    --gray-600: #475569;
+    --gray-700: #334155;
+    --gray-900: #0F172A;
+    --green: #10B981;
+    --yellow: #F59E0B;
+    --red: #EF4444;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', 'Hind Siliguri', sans-serif;
+    background: var(--gray-50);
+    color: var(--gray-900);
+    overflow-x: hidden;
+  }
+
+  /* HEADER */
+  .header {
+    position: sticky; top: 0; z-index: 1000;
+    background: var(--navy);
+    box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+  }
+  .header-top {
+    background: var(--orange);
+    padding: 6px 20px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 12px; color: white;
+  }
+  .header-main {
+    padding: 12px 20px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .logo {
+    display: flex; align-items: center; gap: 12px;
+    cursor: pointer;
+  }
+  .logo-icon {
+    width: 44px; height: 44px;
+    background: var(--orange);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+  }
+  .logo-text h1 {
+    color: white; font-size: 14px; font-weight: 700; line-height: 1.2;
+  }
+  .logo-text p { color: var(--orange-light); font-size: 10px; }
+
+  .nav { display: flex; gap: 4px; align-items: center; }
+  .nav-btn {
+    background: none; border: none; color: #94A3B8;
+    padding: 8px 12px; border-radius: 6px; cursor: pointer;
+    font-size: 13px; font-weight: 500; transition: all 0.2s;
+  }
+  .nav-btn:hover, .nav-btn.active {
+    background: rgba(255,107,0,0.2); color: var(--orange-light);
+  }
+  .nav-emergency {
+    background: var(--orange); color: white !important;
+    border-radius: 20px; padding: 8px 16px !important;
+  }
+  .nav-emergency:hover { background: var(--orange-dark) !important; color: white !important; }
+
+  .hamburger { display: none; background: none; border: none; color: white; font-size: 24px; cursor: pointer; }
+
+  /* PAGES */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* HOME */
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 50%, #1E3A6E 100%);
+    padding: 60px 20px;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23FF6B00' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-content { max-width: 900px; margin: 0 auto; text-align: center; position: relative; }
+  .emergency-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,107,0,0.2); border: 1px solid var(--orange);
+    color: var(--orange-light); padding: 6px 16px; border-radius: 20px;
+    font-size: 12px; font-weight: 600; margin-bottom: 20px;
+  }
+  .pulse-dot {
+    width: 8px; height: 8px; background: var(--orange);
+    border-radius: 50%; animation: pulse 1.5s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.5); opacity: 0.6; }
+  }
+  .hero h1 {
+    color: white; font-size: clamp(22px, 4vw, 42px); font-weight: 800;
+    line-height: 1.2; margin-bottom: 8px;
+  }
+  .hero h1 span { color: var(--orange); }
+  .hero-bn {
+    color: #94A3B8; font-size: 16px; margin-bottom: 16px;
+    font-family: 'Hind Siliguri', sans-serif;
+  }
+  .hero-tagline {
+    color: #CBD5E1; font-size: 15px; margin-bottom: 30px;
+  }
+
+  /* Heartbeat SVG */
+  .heartbeat-wrap { margin: 20px auto; width: 100%; max-width: 400px; height: 50px; }
+  .heartbeat-line { stroke-dasharray: 600; stroke-dashoffset: 600; animation: draw 3s linear infinite; }
+  @keyframes draw {
+    0% { stroke-dashoffset: 600; }
+    60% { stroke-dashoffset: 0; }
+    100% { stroke-dashoffset: -600; }
+  }
+
+  .hero-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 30px; }
+  .btn-primary {
+    background: var(--orange); color: white; border: none;
+    padding: 14px 28px; border-radius: 8px; font-size: 15px; font-weight: 600;
+    cursor: pointer; transition: all 0.2s; display: flex; align-items: center; gap: 8px;
+  }
+  .btn-primary:hover { background: var(--orange-dark); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(255,107,0,0.4); }
+  .btn-outline {
+    background: transparent; color: white; border: 2px solid rgba(255,255,255,0.3);
+    padding: 14px 28px; border-radius: 8px; font-size: 15px; font-weight: 600;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .btn-outline:hover { border-color: white; background: rgba(255,255,255,0.1); }
+
+  /* SERVICES GRID */
+  .services-row {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+    background: var(--orange); padding: 16px 20px;
+  }
+  .service-chip {
+    background: rgba(255,255,255,0.15); color: white;
+    padding: 8px 16px; border-radius: 20px; font-size: 13px; font-weight: 600;
+    display: flex; align-items: center; gap: 6px; cursor: pointer;
+    transition: all 0.2s; border: 1px solid rgba(255,255,255,0.2);
+  }
+  .service-chip:hover { background: rgba(255,255,255,0.3); transform: translateY(-2px); }
+
+  /* SECTION */
+  .section { padding: 60px 20px; max-width: 1100px; margin: 0 auto; }
+  .section-title {
+    text-align: center; margin-bottom: 40px;
+  }
+  .section-title h2 {
+    font-size: clamp(20px, 3vw, 32px); font-weight: 800; color: var(--navy); margin-bottom: 8px;
+  }
+  .section-title p { color: var(--gray-600); font-size: 15px; }
+  .section-title .underline {
+    width: 60px; height: 4px; background: var(--orange); border-radius: 2px;
+    margin: 12px auto 0;
+  }
+
+  /* DOCTOR CARDS */
+  .doctors-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+  .doctor-card {
+    background: white; border-radius: 16px; overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    transition: all 0.3s; border: 2px solid transparent;
+    position: relative;
+  }
+  .doctor-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px rgba(255,107,0,0.15);
+    border-color: var(--orange);
+  }
+  .doctor-img {
+    width: 100%; height: 200px; object-fit: cover;
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 80px; color: rgba(255,255,255,0.3);
+  }
+  .doctor-specialty-tag {
+    position: absolute; top: 16px; left: 16px;
+    background: var(--orange); color: white;
+    padding: 4px 12px; border-radius: 20px; font-size: 11px; font-weight: 600;
+  }
+  .doctor-body { padding: 20px; }
+  .doctor-body h3 { font-size: 16px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+  .doctor-body .bn-name { font-size: 14px; color: var(--orange); font-family: 'Hind Siliguri', sans-serif; margin-bottom: 8px; }
+  .doctor-body .degrees { font-size: 12px; color: var(--gray-600); line-height: 1.6; margin-bottom: 12px; }
+  .doctor-visiting {
+    background: var(--gray-100); border-left: 3px solid var(--orange);
+    padding: 10px 12px; border-radius: 0 8px 8px 0; font-size: 12px;
+    color: var(--gray-700); margin-bottom: 16px;
+  }
+  .doctor-visiting strong { display: block; color: var(--navy); margin-bottom: 2px; }
+  .book-btn {
+    width: 100%; background: var(--navy); color: white; border: none;
+    padding: 12px; border-radius: 8px; font-size: 14px; font-weight: 600;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .book-btn:hover { background: var(--orange); }
+
+  /* ABOUT */
+  .about-section {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+    padding: 60px 20px; color: white;
+  }
+  .about-content { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+  .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; }
+  .stat-box {
+    background: rgba(255,255,255,0.1); border-radius: 12px; padding: 20px; text-align: center;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+  .stat-box .num { font-size: 32px; font-weight: 800; color: var(--orange); }
+  .stat-box .lbl { font-size: 12px; color: #94A3B8; margin-top: 4px; }
+
+  /* CTA BANNER */
+  .cta-banner {
+    background: linear-gradient(135deg, var(--orange) 0%, var(--orange-dark) 100%);
+    padding: 50px 20px; text-align: center; color: white;
+  }
+  .cta-banner h2 { font-size: 28px; font-weight: 800; margin-bottom: 12px; }
+  .cta-banner p { font-size: 16px; opacity: 0.9; margin-bottom: 24px; }
+
+  /* FOOTER */
+  .footer {
+    background: var(--gray-900); color: #94A3B8; padding: 50px 20px 20px;
+  }
+  .footer-grid { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px; }
+  .footer h4 { color: white; font-size: 15px; font-weight: 700; margin-bottom: 16px; }
+  .footer p, .footer a { font-size: 13px; line-height: 2; color: #94A3B8; text-decoration: none; display: block; }
+  .footer a:hover { color: var(--orange); }
+  .footer-bottom { max-width: 1100px; margin: 30px auto 0; padding-top: 20px; border-top: 1px solid #1E293B; text-align: center; font-size: 12px; }
+
+  /* APPOINTMENT FORM */
+  .appt-container { max-width: 700px; margin: 0 auto; padding: 40px 20px; }
+  .progress-bar { display: flex; margin-bottom: 40px; }
+  .progress-step {
+    flex: 1; text-align: center; position: relative;
+  }
+  .progress-step::after {
+    content: ''; position: absolute; top: 18px; left: 50%; width: 100%;
+    height: 3px; background: var(--gray-200); z-index: 0;
+  }
+  .progress-step:last-child::after { display: none; }
+  .step-circle {
+    width: 36px; height: 36px; border-radius: 50%; border: 3px solid var(--gray-200);
+    background: white; display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 8px; font-size: 14px; font-weight: 700; color: var(--gray-600);
+    position: relative; z-index: 1; transition: all 0.3s;
+  }
+  .progress-step.active .step-circle { border-color: var(--orange); color: var(--orange); }
+  .progress-step.done .step-circle { background: var(--orange); border-color: var(--orange); color: white; }
+  .progress-step.done::after { background: var(--orange); }
+  .step-label { font-size: 12px; color: var(--gray-600); }
+  .progress-step.active .step-label { color: var(--orange); font-weight: 600; }
+
+  .form-card { background: white; border-radius: 16px; padding: 32px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+  .form-card h3 { font-size: 20px; font-weight: 700; color: var(--navy); margin-bottom: 24px; }
+  .form-group { margin-bottom: 20px; }
+  .form-group label { display: block; font-size: 13px; font-weight: 600; color: var(--gray-700); margin-bottom: 6px; }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%; padding: 12px 16px; border: 2px solid var(--gray-200);
+    border-radius: 8px; font-size: 14px; transition: all 0.2s;
+    font-family: inherit; background: white; color: var(--gray-900);
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    outline: none; border-color: var(--orange);
+  }
+  .form-group textarea { resize: vertical; min-height: 100px; }
+  .time-slots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 8px; }
+  .time-slot {
+    padding: 8px; border: 2px solid var(--gray-200); border-radius: 6px;
+    text-align: center; font-size: 12px; cursor: pointer; transition: all 0.2s;
+    background: white; color: var(--gray-700);
+  }
+  .time-slot:hover, .time-slot.selected { border-color: var(--orange); background: rgba(255,107,0,0.05); color: var(--orange); font-weight: 600; }
+  .form-nav { display: flex; gap: 12px; justify-content: space-between; margin-top: 24px; }
+  .btn-back { background: var(--gray-100); color: var(--gray-700); border: none; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-size: 14px; font-weight: 600; }
+  .btn-next { background: var(--orange); color: white; border: none; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-size: 14px; font-weight: 600; flex: 1; transition: all 0.2s; }
+  .btn-next:hover { background: var(--orange-dark); }
+
+  /* CONFIRMATION */
+  .confirmation {
+    text-align: center; padding: 40px;
+  }
+  .confirmation .check-circle {
+    width: 80px; height: 80px; background: var(--green); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 36px; color: white; margin: 0 auto 24px;
+    animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+  @keyframes popIn {
+    0% { transform: scale(0); }
+    100% { transform: scale(1); }
+  }
+  .serial-number {
+    background: linear-gradient(135deg, var(--navy), var(--navy-light));
+    color: white; padding: 20px; border-radius: 12px; margin: 20px 0;
+  }
+  .serial-number .sl { font-size: 36px; font-weight: 800; color: var(--orange); letter-spacing: 2px; }
+
+  /* SERIAL PAGE */
+  .serial-container { max-width: 600px; margin: 0 auto; padding: 40px 20px; }
+  .serial-search { background: white; border-radius: 16px; padding: 32px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); margin-bottom: 24px; }
+  .serial-card {
+    background: white; border-radius: 16px; padding: 24px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08); margin-bottom: 16px;
+    border-left: 4px solid var(--orange);
+  }
+  .status-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600;
+  }
+  .badge-waiting { background: rgba(245,158,11,0.1); color: var(--yellow); }
+  .badge-called { background: rgba(16,185,129,0.1); color: var(--green); }
+  .badge-done { background: rgba(71,85,105,0.1); color: var(--gray-600); }
+  .queue-num { font-size: 48px; font-weight: 800; color: var(--orange); text-align: center; }
+  .queue-label { text-align: center; color: var(--gray-600); font-size: 14px; }
+  .called-pulse { animation: pulse 1s infinite; }
+
+  /* REPORT PAGE */
+  .report-container { max-width: 700px; margin: 0 auto; padding: 40px 20px; }
+  .report-card {
+    background: white; border-radius: 12px; padding: 20px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06); margin-bottom: 12px;
+    display: flex; align-items: center; justify-content: space-between;
+    transition: all 0.3s;
+  }
+  .report-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+  .report-info { display: flex; align-items: center; gap: 16px; }
+  .report-icon { width: 48px; height: 48px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 22px; }
+  .report-status-ready { background: rgba(16,185,129,0.1); }
+  .report-status-processing { background: rgba(245,158,11,0.1); }
+  .lock-icon {
+    font-size: 20px; cursor: pointer; transition: all 0.3s;
+    filter: grayscale(1) opacity(0.4);
+  }
+  .lock-icon.unlocked { filter: none; }
+  .download-btn {
+    background: var(--navy); color: white; border: none;
+    padding: 8px 16px; border-radius: 6px; font-size: 13px; font-weight: 600;
+    cursor: pointer; transition: all 0.2s; display: flex; align-items: center; gap: 6px;
+  }
+  .download-btn:hover { background: var(--orange); }
+  .pin-overlay {
+    background: var(--gray-100); border-radius: 12px; padding: 20px; margin: 12px 0;
+    display: flex; gap: 12px; align-items: center;
+  }
+  .pin-input {
+    width: 120px; padding: 10px; border: 2px solid var(--gray-200);
+    border-radius: 8px; font-size: 18px; letter-spacing: 4px; text-align: center;
+    font-weight: 700;
+  }
+  .pin-input:focus { outline: none; border-color: var(--orange); }
+
+  /* SERVICES PAGE */
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+  .service-card {
+    background: white; border-radius: 16px; overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08); transition: all 0.3s;
+    perspective: 1000px;
+  }
+  .service-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(255,107,0,0.12); }
+  .service-card-inner { padding: 24px; }
+  .service-icon-big {
+    width: 64px; height: 64px; background: linear-gradient(135deg, var(--orange), var(--orange-dark));
+    border-radius: 16px; display: flex; align-items: center; justify-content: center;
+    font-size: 30px; margin-bottom: 16px; transition: transform 0.3s;
+  }
+  .service-card:hover .service-icon-big { transform: rotate(10deg) scale(1.1); }
+  .service-card h3 { font-size: 18px; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+  .service-card p { font-size: 14px; color: var(--gray-600); line-height: 1.7; margin-bottom: 16px; }
+  .expand-btn {
+    background: none; border: 1px solid var(--orange); color: var(--orange);
+    padding: 8px 16px; border-radius: 6px; font-size: 13px; font-weight: 600;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .expand-btn:hover { background: var(--orange); color: white; }
+  .expanded-content {
+    padding: 0 24px 24px; font-size: 13px; color: var(--gray-600); line-height: 1.8;
+    border-top: 1px solid var(--gray-100); margin-top: -8px;
+    animation: slideDown 0.3s ease;
+  }
+  @keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* CONTACT */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  .contact-info-card { background: white; border-radius: 16px; padding: 32px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+  .contact-item { display: flex; gap: 16px; margin-bottom: 24px; }
+  .contact-icon { width: 48px; height: 48px; background: rgba(255,107,0,0.1); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+  .map-container { background: var(--gray-200); border-radius: 16px; overflow: hidden; height: 300px; display: flex; align-items: center; justify-content: center; margin-top: 20px; position: relative; }
+  .map-placeholder { text-align: center; color: var(--gray-600); }
+
+  /* DOCTORS PAGE */
+  .doctors-page-header {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+    padding: 50px 20px; text-align: center; color: white;
+  }
+  .filter-bar {
+    background: white; padding: 20px; box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;
+  }
+  .filter-btn {
+    padding: 8px 20px; border-radius: 20px; border: 2px solid var(--gray-200);
+    background: white; color: var(--gray-700); cursor: pointer; font-size: 13px; font-weight: 600;
+    transition: all 0.2s;
+  }
+  .filter-btn.active, .filter-btn:hover { border-color: var(--orange); color: var(--orange); background: rgba(255,107,0,0.05); }
+  .search-bar {
+    padding: 10px 20px; border: 2px solid var(--gray-200); border-radius: 24px;
+    font-size: 14px; width: 280px; transition: all 0.2s;
+  }
+  .search-bar:focus { outline: none; border-color: var(--orange); }
+
+  /* TOAST */
+  .toast {
+    position: fixed; bottom: 80px; right: 20px; z-index: 9999;
+    background: var(--navy); color: white; padding: 16px 24px;
+    border-radius: 12px; box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+    font-size: 14px; font-weight: 600;
+    animation: toastIn 0.3s ease, toastOut 0.3s ease 2.7s forwards;
+    border-left: 4px solid var(--orange);
+    max-width: 300px;
+  }
+  @keyframes toastIn { from { transform: translateX(100px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+  @keyframes toastOut { from { opacity: 1; } to { opacity: 0; transform: translateX(100px); } }
+
+  /* WHATSAPP */
+  .whatsapp-btn {
+    position: fixed; bottom: 20px; right: 20px; z-index: 999;
+    width: 56px; height: 56px; background: #25D366; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.4); cursor: pointer;
+    font-size: 28px; text-decoration: none;
+    animation: float 3s ease-in-out infinite;
+    transition: transform 0.2s;
+  }
+  .whatsapp-btn:hover { transform: scale(1.1); }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+
+  /* MOBILE NAV */
+  .mobile-nav {
+    display: none; position: fixed; inset: 0; z-index: 2000;
+    background: rgba(0,0,0,0.7);
+  }
+  .mobile-nav.open { display: block; }
+  .mobile-nav-panel {
+    position: absolute; right: 0; top: 0; bottom: 0; width: 280px;
+    background: var(--navy); padding: 20px;
+    animation: slideInRight 0.3s ease;
+  }
+  @keyframes slideInRight { from { transform: translateX(100%); } to { transform: translateX(0); } }
+  .mobile-nav-close {
+    background: none; border: none; color: white; font-size: 28px; cursor: pointer;
+    float: right; margin-bottom: 20px;
+  }
+  .mobile-nav-btn {
+    display: block; width: 100%; background: none; border: none;
+    color: #94A3B8; padding: 14px 0; font-size: 16px; font-weight: 500;
+    cursor: pointer; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.05);
+    transition: color 0.2s;
+  }
+  .mobile-nav-btn:hover, .mobile-nav-btn.active { color: var(--orange); }
+
+  /* PAGE HEADER */
+  .page-header {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+    padding: 50px 20px; text-align: center; color: white;
+  }
+  .page-header h1 { font-size: clamp(22px, 3vw, 36px); font-weight: 800; margin-bottom: 8px; }
+  .page-header p { color: #94A3B8; font-size: 15px; }
+
+  @media (max-width: 768px) {
+    .nav { display: none; }
+    .hamburger { display: block; }
+    .about-content { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .time-slots { grid-template-columns: repeat(3, 1fr); }
+    .about-stats { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 480px) {
+    .hero h1 { font-size: 20px; }
+    .time-slots { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  input[type="date"]::-webkit-calendar-picker-indicator { cursor: pointer; }
+  
+  .gender-row { display: flex; gap: 12px; }
+  .gender-option {
+    flex: 1; padding: 10px; border: 2px solid var(--gray-200);
+    border-radius: 8px; text-align: center; cursor: pointer;
+    font-size: 14px; transition: all 0.2s; background: white;
+    color: var(--gray-700); font-family: inherit; font-weight: 500;
+  }
+  .gender-option.selected { border-color: var(--orange); background: rgba(255,107,0,0.05); color: var(--orange); font-weight: 700; }
+
+  .info-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  .page-fade { animation: fadeInPage 0.4s ease; }
+  @keyframes fadeInPage { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+  .map-iframe-wrapper {
+    width: 100%; height: 300px; border-radius: 16px; overflow: hidden;
+    margin-top: 20px; border: none;
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-top">
+    <span>📍 246, Zico Tower, Comilla Road, Chandpur, Bangladesh</span>
+    <span>📞 Hotline: 01689-464646</span>
+  </div>
+  <div class="header-main">
+    <div class="logo" onclick="showPage('home')">
+      <div class="logo-icon">🏥</div>
+      <div class="logo-text">
+        <h1>Famous Specialized Hospital</h1>
+        <p>& Trauma Center — Chandpur</p>
+      </div>
+    </div>
+    <nav class="nav">
+      <button class="nav-btn active" id="nav-home" onclick="showPage('home')">Home</button>
+      <button class="nav-btn" id="nav-doctors" onclick="showPage('doctors')">Doctors</button>
+      <button class="nav-btn" id="nav-services" onclick="showPage('services')">Services</button>
+      <button class="nav-btn" id="nav-appointment" onclick="showPage('appointment')">Appointment</button>
+      <button class="nav-btn" id="nav-serial" onclick="showPage('serial')">Serial</button>
+      <button class="nav-btn" id="nav-reports" onclick="showPage('reports')">Reports</button>
+      <button class="nav-btn" id="nav-contact" onclick="showPage('contact')">Contact</button>
+      <button class="nav-btn nav-emergency" onclick="callHotline()">📞 Emergency</button>
+    </nav>
+    <button class="hamburger" onclick="toggleMobileNav()">☰</button>
+  </div>
+</div>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav" onclick="closeMobileNav(event)">
+  <div class="mobile-nav-panel">
+    <button class="mobile-nav-close" onclick="toggleMobileNav()">✕</button>
+    <div style="clear:both;"></div>
+    <button class="mobile-nav-btn active" onclick="showPage('home');toggleMobileNav()">🏠 Home</button>
+    <button class="mobile-nav-btn" onclick="showPage('doctors');toggleMobileNav()">👨‍⚕️ Doctors</button>
+    <button class="mobile-nav-btn" onclick="showPage('services');toggleMobileNav()">🏨 Services</button>
+    <button class="mobile-nav-btn" onclick="showPage('appointment');toggleMobileNav()">📅 Appointment</button>
+    <button class="mobile-nav-btn" onclick="showPage('serial');toggleMobileNav()">🔢 Serial Status</button>
+    <button class="mobile-nav-btn" onclick="showPage('reports');toggleMobileNav()">📋 Reports</button>
+    <button class="mobile-nav-btn" onclick="showPage('contact');toggleMobileNav()">📍 Contact</button>
+    <div style="margin-top: 24px; padding: 16px; background: rgba(255,107,0,0.1); border-radius: 12px;">
+      <div style="color: white; font-size: 13px; margin-bottom: 8px; font-weight: 600;">📞 Emergency</div>
+      <div style="color: var(--orange); font-size: 18px; font-weight: 800;">01689-464646</div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== HOME PAGE ==================== -->
+<div class="page active page-fade" id="page-home">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-content">
+      <div class="emergency-badge">
+        <div class="pulse-dot"></div>
+        24/7 Emergency & Trauma Center
+      </div>
+      <h1>Famous Specialized Hospital<br><span>&</span> Trauma Center</h1>
+      <p class="hero-bn">ফেমাস স্পেশালাইজড হসপিটাল এন্ড ট্রমা সেন্টার</p>
+      <p class="hero-tagline">Advanced Medical Care with Compassion — Chandpur, Bangladesh</p>
+      
+      <!-- Heartbeat SVG -->
+      <div class="heartbeat-wrap">
+        <svg viewBox="0 0 400 50" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+          <polyline class="heartbeat-line" points="0,25 60,25 80,5 90,45 100,15 115,35 125,25 400,25"
+            fill="none" stroke="#FF6B00" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="showPage('appointment')">📅 Book Appointment</button>
+        <button class="btn-outline" onclick="callHotline()">📞 01689-464646</button>
+        <button class="btn-outline" onclick="showPage('serial')">🔢 Check Serial</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SERVICES CHIPS -->
+  <div class="services-row">
+    <div class="service-chip" onclick="showPage('services')">🏥 ICU</div>
+    <div class="service-chip" onclick="showPage('services')">❤️ CCU</div>
+    <div class="service-chip" onclick="showPage('services')">👶 NICU</div>
+    <div class="service-chip" onclick="showPage('services')">🧒 PICU</div>
+    <div class="service-chip" onclick="showPage('services')">🛏️ HDU</div>
+    <div class="service-chip" onclick="showPage('services')">💉 Dialysis</div>
+    <div class="service-chip" onclick="showPage('services')">🦽 Physiotherapy</div>
+    <div class="service-chip" onclick="showPage('services')">🚑 Trauma Center</div>
+  </div>
+
+  <!-- FEATURED DOCTORS -->
+  <div class="section">
+    <div class="section-title">
+      <h2>Our Specialist Doctors</h2>
+      <p>বিশেষজ্ঞ চিকিৎসকগণ — Meet our experienced medical professionals</p>
+      <div class="underline"></div>
+    </div>
+    <div class="doctors-grid" id="home-doctors"></div>
+    <div style="text-align:center; margin-top: 32px;">
+      <button class="btn-primary" onclick="showPage('doctors')">View All Doctors →</button>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <div class="about-section">
+    <div class="about-content">
+      <div>
+        <div style="color: var(--orange); font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 12px;">About Us</div>
+        <h2 style="font-size: 30px; font-weight: 800; margin-bottom: 16px; line-height: 1.3;">Chandpur's Premier<br>Healthcare Destination</h2>
+        <p style="color: #94A3B8; line-height: 1.8; margin-bottom: 16px; font-size: 15px;">Famous Specialized Hospital & Trauma Center is equipped with state-of-the-art ICU, CCU, NICU, PICU, HDU, and Dialysis units. Our expert team provides round-the-clock emergency care and specialized treatment.</p>
+        <p style="color: #94A3B8; line-height: 1.8; font-size: 15px; font-family: 'Hind Siliguri', sans-serif;">চাঁদপুরের সেরা বিশেষায়িত হাসপাতাল হিসেবে আমরা সর্বোচ্চ চিকিৎসা সেবা প্রদান করে আসছি।</p>
+        <div class="about-stats">
+          <div class="stat-box"><div class="num">15+</div><div class="lbl">Specialist Doctors</div></div>
+          <div class="stat-box"><div class="num">24/7</div><div class="lbl">Emergency Service</div></div>
+          <div class="stat-box"><div class="num">50+</div><div class="lbl">ICU/CCU Beds</div></div>
+          <div class="stat-box"><div class="num">10K+</div><div class="lbl">Patients Served</div></div>
+        </div>
+      </div>
+      <div style="background: rgba(255,255,255,0.05); border-radius: 20px; padding: 32px; border: 1px solid rgba(255,255,255,0.1);">
+        <div style="font-size: 14px; color: #94A3B8; margin-bottom: 20px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">📍 Location</div>
+        <div style="color: white; font-size: 16px; line-height: 1.8; margin-bottom: 20px;">246, Zico Tower<br>Comilla Road, Chandpur<br>Bangladesh</div>
+        <div style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px;">
+          <div style="color: var(--orange); font-size: 22px; font-weight: 800; margin-bottom: 4px;">📞 01689-464646</div>
+          <div style="color: #94A3B8; font-size: 13px; margin-bottom: 12px;">Hotline (24/7 Emergency)</div>
+          <div style="color: white; font-size: 18px; font-weight: 700; margin-bottom: 4px;">📋 01747-474719</div>
+          <div style="color: #94A3B8; font-size: 13px;">Serial Booking</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-banner">
+    <h2>Book Your Appointment Today</h2>
+    <p>আজই অ্যাপয়েন্টমেন্ট নিন — Easy online booking with our specialist doctors</p>
+    <button class="btn-outline" onclick="showPage('appointment')" style="border-color: white; font-size: 16px; padding: 14px 32px;">📅 Book Now →</button>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-grid">
+      <div>
+        <h4>🏥 Famous Specialized Hospital</h4>
+        <p>& Trauma Center</p>
+        <p style="margin-top: 12px; line-height: 1.8;">Advanced specialized healthcare serving Chandpur and surrounding regions with world-class medical facilities.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <a href="#" onclick="showPage('doctors')">Our Doctors</a>
+        <a href="#" onclick="showPage('services')">Services</a>
+        <a href="#" onclick="showPage('appointment')">Book Appointment</a>
+        <a href="#" onclick="showPage('serial')">Serial Status</a>
+        <a href="#" onclick="showPage('reports')">Reports</a>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <a href="#">ICU / CCU / NICU / PICU</a>
+        <a href="#">HDU</a>
+        <a href="#">Dialysis</a>
+        <a href="#">Physiotherapy</a>
+        <a href="#">24/7 Trauma Center</a>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p>📍 246, Zico Tower, Comilla Road, Chandpur</p>
+        <p style="margin-top: 8px;">📞 Hotline: <strong style="color: var(--orange);">01689-464646</strong></p>
+        <p>📋 Serial: <strong style="color: white;">01747-474719</strong></p>
+        <p style="margin-top: 8px;">🌐 famoushospitalbd.com</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Famous Specialized Hospital & Trauma Center. All rights reserved. | Chandpur, Bangladesh</p>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== DOCTORS PAGE ==================== -->
+<div class="page page-fade" id="page-doctors">
+  <div class="doctors-page-header">
+    <h1 style="font-size: 32px; font-weight: 800; margin-bottom: 8px;">Our Specialist Doctors</h1>
+    <p style="color: #94A3B8;">বিশেষজ্ঞ চিকিৎসকগণ — Expert medical professionals at your service</p>
+  </div>
+  <div class="filter-bar">
+    <input type="text" class="search-bar" placeholder="🔍 Search doctors..." oninput="filterDoctors(this.value)" id="doctorSearch">
+    <button class="filter-btn active" onclick="filterBySpec('all', this)">All Specialties</button>
+    <button class="filter-btn" onclick="filterBySpec('medicine', this)">Medicine</button>
+    <button class="filter-btn" onclick="filterBySpec('cardiology', this)">Cardiology</button>
+    <button class="filter-btn" onclick="filterBySpec('gastro', this)">Gastro-Liver</button>
+  </div>
+  <div class="section">
+    <div class="doctors-grid" id="doctors-list"></div>
+  </div>
+</div>
+
+<!-- ==================== SERVICES PAGE ==================== -->
+<div class="page page-fade" id="page-services">
+  <div class="page-header">
+    <h1>Our Medical Services</h1>
+    <p>আমাদের সেবাসমূহ — Comprehensive specialized healthcare services</p>
+  </div>
+  <div class="section">
+    <div class="services-grid" id="services-list"></div>
+  </div>
+</div>
+
+<!-- ==================== APPOINTMENT PAGE ==================== -->
+<div class="page page-fade" id="page-appointment">
+  <div class="page-header">
+    <h1>Book an Appointment</h1>
+    <p>অ্যাপয়েন্টমেন্ট নিন — Follow the steps below to schedule your visit</p>
+  </div>
+  <div class="appt-container">
+    <!-- PROGRESS BAR -->
+    <div class="progress-bar" id="progressBar">
+      <div class="progress-step active" id="step-ind-1">
+        <div class="step-circle">1</div>
+        <div class="step-label">Select Doctor</div>
+      </div>
+      <div class="progress-step" id="step-ind-2">
+        <div class="step-circle">2</div>
+        <div class="step-label">Date & Time</div>
+      </div>
+      <div class="progress-step" id="step-ind-3">
+        <div class="step-circle">3</div>
+        <div class="step-label">Patient Info</div>
+      </div>
+    </div>
+
+    <!-- STEP 1 -->
+    <div class="form-card" id="appt-step-1">
+      <h3>👨‍⚕️ Select a Doctor</h3>
+      <div class="form-group">
+        <label>Specialty Filter</label>
+        <select id="appt-spec-filter" onchange="updateDoctorDropdown()">
+          <option value="all">All Specialties</option>
+          <option value="medicine">Medicine</option>
+          <option value="cardiology">Cardiology</option>
+          <option value="gastro">Gastro-Liver</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Select Doctor *</label>
+        <select id="appt-doctor" required>
+          <option value="">-- Choose a Doctor --</option>
+        </select>
+      </div>
+      <div id="selected-doctor-preview" style="display:none; background: var(--gray-100); border-radius: 12px; padding: 16px; margin-top: 12px; border-left: 4px solid var(--orange);">
+        <div id="doc-preview-name" style="font-weight: 700; color: var(--navy); margin-bottom: 4px;"></div>
+        <div id="doc-preview-spec" style="font-size: 13px; color: var(--orange); margin-bottom: 4px;"></div>
+        <div id="doc-preview-visit" style="font-size: 13px; color: var(--gray-600);"></div>
+      </div>
+      <div class="form-nav">
+        <div></div>
+        <button class="btn-next" onclick="apptNext(1)">Next: Select Date →</button>
+      </div>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="form-card" id="appt-step-2" style="display:none">
+      <h3>📅 Select Date & Time</h3>
+      <div class="form-group">
+        <label>Appointment Date *</label>
+        <input type="date" id="appt-date" min="" required>
+      </div>
+      <div class="form-group">
+        <label>Select Time Slot *</label>
+        <div class="time-slots" id="time-slots-grid"></div>
+      </div>
+      <div class="form-nav">
+        <button class="btn-back" onclick="apptBack(2)">← Back</button>
+        <button class="btn-next" onclick="apptNext(2)">Next: Patient Info →</button>
+      </div>
+    </div>
+
+    <!-- STEP 3 -->
+    <div class="form-card" id="appt-step-3" style="display:none">
+      <h3>👤 Patient Information</h3>
+      <div class="form-group">
+        <label>Full Name / নাম *</label>
+        <input type="text" id="p-name" placeholder="Enter patient full name" required>
+      </div>
+      <div class="info-row">
+        <div class="form-group">
+          <label>Phone / মোবাইল *</label>
+          <input type="tel" id="p-phone" placeholder="01XXXXXXXXX" required>
+        </div>
+        <div class="form-group">
+          <label>Age / বয়স *</label>
+          <input type="number" id="p-age" placeholder="Age in years" min="1" max="120">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Gender / লিঙ্গ</label>
+        <div class="gender-row">
+          <button class="gender-option" onclick="selectGender('Male', this)">♂ Male</button>
+          <button class="gender-option" onclick="selectGender('Female', this)">♀ Female</button>
+          <button class="gender-option" onclick="selectGender('Other', this)">⚧ Other</button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Problem Description / সমস্যার বিবরণ</label>
+        <textarea id="p-problem" placeholder="Briefly describe your medical issue / আপনার সমস্যা সংক্ষেপে লিখুন..."></textarea>
+      </div>
+      <div class="form-nav">
+        <button class="btn-back" onclick="apptBack(3)">← Back</button>
+        <button class="btn-next" onclick="submitAppointment()">✅ Confirm Appointment</button>
+      </div>
+    </div>
+
+    <!-- CONFIRMATION -->
+    <div class="form-card" id="appt-confirm" style="display:none">
+      <div class="confirmation">
+        <div class="check-circle">✓</div>
+        <h2 style="color: var(--navy); font-size: 24px; font-weight: 800; margin-bottom: 8px;">Appointment Confirmed!</h2>
+        <p style="color: var(--gray-600); margin-bottom: 24px;">অ্যাপয়েন্টমেন্ট নিশ্চিত হয়েছে — SMS confirmation will be sent to your number.</p>
+        <div class="serial-number">
+          <div style="font-size: 13px; color: #94A3B8; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px;">Your Serial Number</div>
+          <div class="sl" id="confirm-serial">SL-2026-0042</div>
+          <div style="font-size: 13px; color: #94A3B8; margin-top: 8px;" id="confirm-details">Loading...</div>
+        </div>
+        <div style="display: flex; gap: 12px; justify-content: center; margin-top: 24px; flex-wrap: wrap;">
+          <button class="btn-primary" onclick="addToCalendar()">📅 Add to Calendar</button>
+          <button class="btn-back" onclick="showPage('serial')">🔢 Check Serial Status</button>
+          <button class="btn-back" onclick="resetAppointment()">+ New Appointment</button>
+        </div>
+        <div style="margin-top: 20px; background: rgba(16,185,129,0.1); border-radius: 8px; padding: 12px; font-size: 13px; color: var(--green);">
+          📱 SMS will be sent to <span id="confirm-phone"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== SERIAL PAGE ==================== -->
+<div class="page page-fade" id="page-serial">
+  <div class="page-header">
+    <h1>Serial Status</h1>
+    <p>সিরিয়াল স্ট্যাটাস — Check your queue position and wait time</p>
+  </div>
+  <div class="serial-container">
+    <div class="serial-search">
+      <h3 style="font-size: 18px; font-weight: 700; color: var(--navy); margin-bottom: 16px;">🔍 Track Your Serial</h3>
+      <div class="form-group">
+        <label>Phone Number or Serial Number</label>
+        <input type="text" id="serial-input" placeholder="01XXXXXXXXX or SL-2026-XXXX">
+      </div>
+      <button class="btn-next" style="width: 100%; padding: 14px;" onclick="checkSerial()">Check Status</button>
+    </div>
+    <div id="serial-results" style="display:none">
+      <div style="display: flex; gap: 16px; margin-bottom: 16px; flex-wrap: wrap;">
+        <div style="flex: 1; background: white; border-radius: 12px; padding: 20px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); text-align: center; min-width: 120px;">
+          <div class="queue-num" id="queue-position">3</div>
+          <div class="queue-label">Queue Position</div>
+        </div>
+        <div style="flex: 1; background: white; border-radius: 12px; padding: 20px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); text-align: center; min-width: 120px;">
+          <div style="font-size: 36px; font-weight: 800; color: var(--navy);" id="wait-time">~45</div>
+          <div class="queue-label">Est. Wait (min)</div>
+        </div>
+      </div>
+      <div class="serial-card">
+        <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 12px;">
+          <div>
+            <div style="font-size: 20px; font-weight: 800; color: var(--navy);" id="s-serial-num">SL-2026-0042</div>
+            <div style="font-size: 13px; color: var(--gray-600);" id="s-patient-name">Loading...</div>
+          </div>
+          <span class="status-badge badge-waiting" id="s-status-badge">🟡 Waiting</span>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+          <div>
+            <div style="font-size: 11px; color: var(--gray-600); text-transform: uppercase; letter-spacing: 1px;">Doctor</div>
+            <div style="font-weight: 600; font-size: 14px;" id="s-doctor">Dr. Nesar Ahmed</div>
+          </div>
+          <div>
+            <div style="font-size: 11px; color: var(--gray-600); text-transform: uppercase; letter-spacing: 1px;">Date & Time</div>
+            <div style="font-weight: 600; font-size: 14px;" id="s-datetime">Thursday, 4:00 PM</div>
+          </div>
+        </div>
+      </div>
+      <div style="text-align: center; font-size: 13px; color: var(--gray-600); margin-top: 12px;">
+        🔄 Auto-refreshing every 30 seconds
+        <div id="refresh-countdown" style="color: var(--orange); font-weight: 600; margin-top: 4px;">Next refresh in: 30s</div>
+      </div>
+    </div>
+
+    <!-- DEMO QUEUE LIST -->
+    <div style="margin-top: 24px;">
+      <h3 style="font-size: 16px; font-weight: 700; color: var(--navy); margin-bottom: 16px;">📋 Today's Queue — Dr. Nesar Ahmed</h3>
+      <div id="queue-list"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== REPORTS PAGE ==================== -->
+<div class="page page-fade" id="page-reports">
+  <div class="page-header">
+    <h1>Download Reports</h1>
+    <p>রিপোর্ট ডাউনলোড — Access your medical test results securely</p>
+  </div>
+  <div class="report-container">
+    <div class="serial-search" id="report-search-form">
+      <h3 style="font-size: 18px; font-weight: 700; color: var(--navy); margin-bottom: 16px;">🔒 Secure Report Access</h3>
+      <div class="form-group">
+        <label>Patient Name</label>
+        <input type="text" id="r-name" placeholder="Your full name">
+      </div>
+      <div class="info-row">
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" id="r-phone" placeholder="01XXXXXXXXX">
+        </div>
+        <div class="form-group">
+          <label>Date of Visit</label>
+          <input type="date" id="r-date">
+        </div>
+      </div>
+      <button class="btn-next" style="width: 100%; padding: 14px;" onclick="searchReports()">🔍 Search Reports</button>
+    </div>
+
+    <div id="report-results" style="display:none">
+      <div class="pin-overlay" id="pin-section">
+        <div>
+          <div style="font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 8px;">🔐 Enter Security PIN</div>
+          <div style="font-size: 12px; color: var(--gray-600); margin-bottom: 8px;">PIN sent via SMS to your registered number</div>
+          <div style="display: flex; gap: 12px; align-items: center;">
+            <input type="text" class="pin-input" id="pin-input" maxlength="4" placeholder="••••">
+            <button class="btn-next" onclick="verifyPin()" style="padding: 10px 20px; white-space: nowrap;">🔓 Verify</button>
+          </div>
+        </div>
+      </div>
+      <div id="reports-list" style="display:none; margin-top: 16px;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== CONTACT PAGE ==================== -->
+<div class="page page-fade" id="page-contact">
+  <div class="page-header">
+    <h1>Contact Us</h1>
+    <p>যোগাযোগ করুন — We're here to help, 24/7</p>
+  </div>
+  <div class="section">
+    <div class="contact-grid">
+      <div>
+        <div class="contact-info-card">
+          <h3 style="font-size: 20px; font-weight: 700; color: var(--navy); margin-bottom: 24px;">📞 Get in Touch</h3>
+          <div class="contact-item">
+            <div class="contact-icon">📍</div>
+            <div>
+              <div style="font-weight: 700; color: var(--navy); margin-bottom: 4px;">Address</div>
+              <div style="color: var(--gray-600); font-size: 14px; line-height: 1.8;">246, Zico Tower, Comilla Road<br>Chandpur, Bangladesh</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">📞</div>
+            <div>
+              <div style="font-weight: 700; color: var(--navy); margin-bottom: 4px;">Hotline (24/7)</div>
+              <div style="color: var(--orange); font-size: 20px; font-weight: 800;">01689-464646</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">📋</div>
+            <div>
+              <div style="font-weight: 700; color: var(--navy); margin-bottom: 4px;">Serial Booking</div>
+              <div style="color: var(--gray-700); font-size: 16px; font-weight: 700;">01747-474719</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">🌐</div>
+            <div>
+              <div style="font-weight: 700; color: var(--navy); margin-bottom: 4px;">Website</div>
+              <div style="color: var(--orange); font-size: 14px;">famoushospitalbd.com</div>
+            </div>
+          </div>
+        </div>
+        <div class="map-container">
+          <div class="map-placeholder">
+            <div style="font-size: 48px; margin-bottom: 12px;">📍</div>
+            <div style="font-size: 16px; font-weight: 700; color: var(--navy);">Zico Tower, Chandpur</div>
+            <div style="font-size: 13px; margin-top: 4px;">Comilla Road, Chandpur, Bangladesh</div>
+            <a href="https://maps.google.com/?q=Zico+Tower+Chandpur+Bangladesh" target="_blank" style="display: inline-block; margin-top: 12px; color: var(--orange); font-size: 13px; font-weight: 600; text-decoration: underline;">Open in Google Maps →</a>
+          </div>
+        </div>
+      </div>
+      <div class="contact-info-card">
+        <h3 style="font-size: 20px; font-weight: 700; color: var(--navy); margin-bottom: 24px;">✉️ Send a Message</h3>
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" placeholder="Your full name">
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" placeholder="01XXXXXXXXX">
+        </div>
+        <div class="form-group">
+          <label>Email (Optional)</label>
+          <input type="email" placeholder="your@email.com">
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea placeholder="How can we help you?"></textarea>
+        </div>
+        <button class="btn-next" style="width: 100%; padding: 14px;" onclick="sendMessage()">📤 Send Message</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WHATSAPP -->
+<a href="https://wa.me/8801689464646" target="_blank" class="whatsapp-btn" title="WhatsApp: 01689-464646">
+  <svg viewBox="0 0 24 24" fill="white" width="28" height="28">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+<script>
+// ========== DATA ==========
+const doctors = [
+  {
+    id: 1,
+    name: 'Dr. Nesar Ahmed',
+    bnName: 'ডাঃ নেসার আহমেদ',
+    specialty: 'Diabetes, Cardiology & Gastro-Liver',
+    bnSpecialty: 'ডায়াবেটিস, হৃদরোগ ও গ্যাস্ট্রোলিভার বিশেষজ্ঞ',
+    degrees: 'MBBS (CMC), BCS (Health), MCPS (Medicine), FCPS (FP), MRCPI (UK) - PACES, PGDT (Gastroenterology)',
+    visiting: 'Every Thursday',
+    visitingBn: 'প্রতি বৃহস্পতিবার',
+    time: '3:30 PM – 9:00 PM',
+    timeBn: 'বিকাল ৩:৩০ থেকে রাত ৯টা',
+    days: ['Thursday'],
+    tags: ['cardiology', 'gastro'],
+    emoji: '👨‍⚕️',
+    color: '#FF6B00'
+  },
+  {
+    id: 2,
+    name: 'Prof. Md. Mahabubul Islam Majumdar',
+    bnName: 'অধ্যাপক মোঃ মাহাবুবুল ইসলাম মজুমদার',
+    specialty: 'Medicine Specialist',
+    bnSpecialty: 'মেডিসিন বিশেষজ্ঞ',
+    degrees: 'FCPS (Medicine), FMARCP (Glasgow), MACP\nFormer Head, Medicine Dept, Comilla Medical College & Hospital',
+    visiting: 'Every Tuesday',
+    visitingBn: 'প্রতি মঙ্গলবার',
+    time: '2:00 PM – 6:00 PM',
+    timeBn: 'দুপুর ২টা থেকে সন্ধ্যা ৬টা',
+    days: ['Tuesday'],
+    tags: ['medicine'],
+    emoji: '👴‍⚕️',
+    color: '#1A2B4A'
+  },
+  {
+    id: 3,
+    name: 'Dr. Milton Shahriyar Arpon',
+    bnName: 'ডা. মিল্টন শাহরিয়ার অর্পণ',
+    specialty: 'Medicine & Cardiology',
+    bnSpecialty: 'মেডিসিন ও হৃদরোগ চিকিৎসক',
+    degrees: 'MBBS, MD, MRCP (UK) - PACES\nMD - Cardiology (Course), National Heart Institute, Dhaka',
+    visiting: 'Thursday & Friday',
+    visitingBn: 'বৃহস্পতিবার ও শুক্রবার',
+    time: 'Thu: 4–8 PM | Fri: 10 AM–4 PM',
+    timeBn: 'বৃহস্পতিবার (বিকাল ৪টা – রাত ৮টা), শুক্রবার (সকাল ১০টা – সন্ধ্যা ৪টা)',
+    days: ['Thursday', 'Friday'],
+    tags: ['medicine', 'cardiology'],
+    emoji: '🧑‍⚕️',
+    color: '#1E3A6E'
+  }
+];
+
+const services = [
+  { icon: '🏥', name: 'ICU', full: 'Intensive Care Unit', desc: 'Round-the-clock intensive monitoring and life support for critically ill patients with state-of-the-art equipment.', details: 'Our ICU is equipped with advanced ventilators, cardiac monitors, and 24/7 specialist nursing. We handle post-operative care, multi-organ failure, severe trauma, and more.' },
+  { icon: '❤️', name: 'CCU', full: 'Coronary Care Unit', desc: 'Specialized cardiac care for heart attack, arrhythmia, and other critical coronary conditions.', details: 'The CCU provides continuous ECG monitoring, defibrillation, and expert cardiological intervention for acute coronary syndromes and other cardiac emergencies.' },
+  { icon: '👶', name: 'NICU', full: 'Neonatal ICU', desc: 'Expert care for premature and critically ill newborns with specialized neonatal equipment.', details: 'Our NICU cares for premature infants, newborns with breathing difficulties, infections, and congenital conditions. We have incubators and phototherapy units.' },
+  { icon: '🧒', name: 'PICU', full: 'Pediatric ICU', desc: 'Dedicated intensive care for critically ill children with pediatric-specific monitoring and treatment.', details: 'PICU provides specialized care for children with severe respiratory distress, meningitis, severe trauma, and other life-threatening pediatric conditions.' },
+  { icon: '🛏️', name: 'HDU', full: 'High Dependency Unit', desc: 'Intermediate level care for patients who need more monitoring than a general ward but not full ICU.', details: 'HDU bridges the gap between ICU and general ward, with continuous vital sign monitoring, oxygen support, and closer nursing ratios.' },
+  { icon: '💉', name: 'Dialysis', full: 'Dialysis Center', desc: 'Advanced hemodialysis and peritoneal dialysis services for kidney failure patients.', details: 'Our dialysis unit operates daily with modern hemodialysis machines. We offer regular sessions for chronic kidney disease patients and emergency dialysis for acute renal failure.' },
+  { icon: '🦽', name: 'Physiotherapy', full: 'Physiotherapy Department', desc: 'Comprehensive rehabilitation and physiotherapy for post-operative recovery, stroke, and musculoskeletal conditions.', details: 'Expert physiotherapists offer manual therapy, electrotherapy, exercise programs, and post-stroke rehabilitation to restore function and mobility.' },
+  { icon: '🚑', name: 'Emergency & Trauma', full: '24/7 Emergency & Trauma Center', desc: 'Around-the-clock emergency care for accidents, trauma, and acute medical emergencies.', details: 'Our trauma center handles road accidents, falls, burns, acute strokes, heart attacks, and all emergency cases. Ambulance coordination and rapid triage available 24/7.' }
+];
+
+const mockSerials = [
+  { serial: 'SL-2026-0040', name: 'Rahim Uddin', phone: '01712345678', status: 'done', queue: null, doctor: 'Dr. Nesar Ahmed', time: '4:00 PM' },
+  { serial: 'SL-2026-0041', name: 'Karima Begum', phone: '01812345678', status: 'called', queue: 1, doctor: 'Dr. Nesar Ahmed', time: '4:20 PM' },
+  { serial: 'SL-2026-0042', name: 'Ahmed Hossain', phone: '01689464646', status: 'waiting', queue: 2, doctor: 'Dr. Nesar Ahmed', time: '4:40 PM' },
+  { serial: 'SL-2026-0043', name: 'Fatima Khatun', phone: '01911111111', status: 'waiting', queue: 3, doctor: 'Dr. Nesar Ahmed', time: '5:00 PM' },
+  { serial: 'SL-2026-0044', name: 'Jamal Hossain', phone: '01611111111', status: 'waiting', queue: 4, doctor: 'Dr. Nesar Ahmed', time: '5:20 PM' },
+];
+
+const mockReports = [
+  { name: 'Complete Blood Count (CBC)', icon: '🩸', type: 'blood', status: 'Ready' },
+  { name: 'ECG Report', icon: '❤️', type: 'ecg', status: 'Ready' },
+  { name: 'Chest X-Ray', icon: '🫁', type: 'xray', status: 'Ready' },
+  { name: 'Ultrasonography (USG)', icon: '🔬', type: 'usg', status: 'Processing' },
+  { name: 'Serum Creatinine', icon: '🧪', type: 'blood', status: 'Ready' },
+];
+
+// ========== STATE ==========
+let currentPage = 'home';
+let apptStep = 1;
+let selectedDoctor = null;
+let selectedTime = null;
+let selectedGender = '';
+let expandedServices = {};
+let serialRefreshInterval = null;
+let serialCountdown = 30;
+let reportsUnlocked = false;
+let currentFilterSpec = 'all';
+let filteredDoctors = [...doctors];
+
+// ========== PAGE NAV ==========
+function showPage(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const target = document.getElementById('page-' + page);
+  if (target) {
+    target.classList.add('active');
+    target.classList.remove('page-fade');
+    void target.offsetWidth;
+    target.classList.add('page-fade');
+  }
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  const navBtn = document.getElementById('nav-' + page);
+  if (navBtn) navBtn.classList.add('active');
+  currentPage = page;
+  window.scrollTo(0, 0);
+
+  if (page === 'serial') initSerialPage();
+  if (page === 'doctors') renderDoctors('doctors-list', filteredDoctors);
+  if (page === 'services') renderServices();
+}
+
+// ========== MOBILE NAV ==========
+function toggleMobileNav() {
+  const nav = document.getElementById('mobileNav');
+  nav.classList.toggle('open');
+}
+function closeMobileNav(e) {
+  if (e.target === document.getElementById('mobileNav')) toggleMobileNav();
+}
+
+// ========== DOCTOR CARDS ==========
+function doctorCard(doc) {
+  return `
+    <div class="doctor-card">
+      <div class="doctor-img" style="background: linear-gradient(135deg, ${doc.color} 0%, ${doc.color}99 100%); font-family: 'Hind Siliguri', sans-serif; flex-direction: column; gap: 8px;">
+        <div style="font-size: 60px;">${doc.emoji}</div>
+      </div>
+      <div class="doctor-specialty-tag">${doc.specialty.split(',')[0]}</div>
+      <div class="doctor-body">
+        <div class="bn-name">${doc.bnName}</div>
+        <h3>${doc.name}</h3>
+        <div style="color: var(--gray-600); font-size: 13px; margin-bottom: 8px;">${doc.bnSpecialty}</div>
+        <div class="degrees">${doc.degrees}</div>
+        <div class="doctor-visiting">
+          <strong>📅 ${doc.visiting} | ${doc.visitingBn}</strong>
+          🕐 ${doc.time} | ${doc.timeBn}
+        </div>
+        <button class="book-btn" onclick="bookThisDoctor(${doc.id})">📅 Book Appointment</button>
+      </div>
+    </div>
+  `;
+}
+
+function renderDoctors(containerId, docs) {
+  const el = document.getElementById(containerId);
+  if (el) el.innerHTML = docs.map(doctorCard).join('');
+}
+
+function bookThisDoctor(id) {
+  showPage('appointment');
+  setTimeout(() => {
+    const sel = document.getElementById('appt-doctor');
+    if (sel) {
+      sel.value = id;
+      onDoctorSelect();
+    }
+  }, 100);
+}
+
+// ========== FILTER DOCTORS ==========
+function filterDoctors(query) {
+  const q = query.toLowerCase();
+  filteredDoctors = doctors.filter(d =>
+    d.name.toLowerCase().includes(q) ||
+    d.bnName.includes(q) ||
+    d.specialty.toLowerCase().includes(q)
+  ).filter(d => currentFilterSpec === 'all' || d.tags.includes(currentFilterSpec));
+  renderDoctors('doctors-list', filteredDoctors);
+}
+
+function filterBySpec(spec, btn) {
+  currentFilterSpec = spec;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const q = document.getElementById('doctorSearch')?.value || '';
+  filterDoctors(q);
+}
+
+// ========== SERVICES ==========
+function renderServices() {
+  const el = document.getElementById('services-list');
+  if (!el) return;
+  el.innerHTML = services.map((s, i) => `
+    <div class="service-card">
+      <div class="service-card-inner">
+        <div class="service-icon-big">${s.icon}</div>
+        <h3>${s.name} — ${s.full}</h3>
+        <p>${s.desc}</p>
+        <button class="expand-btn" onclick="toggleService(${i}, this)">${expandedServices[i] ? '▲ Show Less' : '▼ Learn More'}</button>
+      </div>
+      ${expandedServices[i] ? `<div class="expanded-content">${s.details}</div>` : ''}
+    </div>
+  `).join('');
+}
+
+function toggleService(i, btn) {
+  expandedServices[i] = !expandedServices[i];
+  renderServices();
+}
+
+// ========== APPOINTMENT ==========
+function updateDoctorDropdown() {
+  const spec = document.getElementById('appt-spec-filter').value;
+  const dropdown = document.getElementById('appt-doctor');
+  const filtered = spec === 'all' ? doctors : doctors.filter(d => d.tags.includes(spec));
+  dropdown.innerHTML = '<option value="">-- Choose a Doctor --</option>' +
+    filtered.map(d => `<option value="${d.id}">${d.name} — ${d.specialty}</option>`).join('');
+  document.getElementById('selected-doctor-preview').style.display = 'none';
+}
+
+function onDoctorSelect() {
+  const val = document.getElementById('appt-doctor').value;
+  const preview = document.getElementById('selected-doctor-preview');
+  if (!val) { preview.style.display = 'none'; return; }
+  const doc = doctors.find(d => d.id == val);
+  if (!doc) return;
+  selectedDoctor = doc;
+  document.getElementById('doc-preview-name').textContent = doc.name + ' — ' + doc.bnName;
+  document.getElementById('doc-preview-spec').textContent = doc.specialty;
+  document.getElementById('doc-preview-visit').textContent = '📅 ' + doc.visiting + ' | 🕐 ' + doc.time;
+  preview.style.display = 'block';
+}
+
+function apptNext(step) {
+  if (step === 1) {
+    const doc = document.getElementById('appt-doctor').value;
+    if (!doc) { showToast('⚠️ Please select a doctor'); return; }
+    selectedDoctor = doctors.find(d => d.id == doc);
+    generateTimeSlots();
+    document.getElementById('appt-step-1').style.display = 'none';
+    document.getElementById('appt-step-2').style.display = 'block';
+    updateStepIndicator(2);
+  } else if (step === 2) {
+    const date = document.getElementById('appt-date').value;
+    if (!date) { showToast('⚠️ Please select a date'); return; }
+    if (!selectedTime) { showToast('⚠️ Please select a time slot'); return; }
+    document.getElementById('appt-step-2').style.display = 'none';
+    document.getElementById('appt-step-3').style.display = 'block';
+    updateStepIndicator(3);
+  }
+}
+
+function apptBack(step) {
+  if (step === 2) {
+    document.getElementById('appt-step-2').style.display = 'none';
+    document.getElementById('appt-step-1').style.display = 'block';
+    updateStepIndicator(1);
+  } else if (step === 3) {
+    document.getElementById('appt-step-3').style.display = 'none';
+    document.getElementById('appt-step-2').style.display = 'block';
+    updateStepIndicator(2);
+  }
+}
+
+function updateStepIndicator(active) {
+  for (let i = 1; i <= 3; i++) {
+    const el = document.getElementById('step-ind-' + i);
+    el.classList.remove('active', 'done');
+    if (i < active) el.classList.add('done');
+    else if (i === active) el.classList.add('active');
+  }
+}
+
+function generateTimeSlots() {
+  const grid = document.getElementById('time-slots-grid');
+  const slots = [];
+  const start = 14 * 60; // 2 PM in minutes
+  for (let m = start; m < start + 360; m += 20) {
+    const h = Math.floor(m / 60);
+    const min = m % 60;
+    const ampm = h >= 12 ? 'PM' : 'AM';
+    const h12 = h > 12 ? h - 12 : h;
+    slots.push(`${h12}:${min.toString().padStart(2, '0')} ${ampm}`);
+  }
+  grid.innerHTML = slots.slice(0, 12).map(s => `
+    <div class="time-slot" onclick="selectTimeSlot('${s}', this)">${s}</div>
+  `).join('');
+  selectedTime = null;
+}
+
+function selectTimeSlot(time, el) {
+  document.querySelectorAll('.time-slot').forEach(t => t.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedTime = time;
+}
+
+function selectGender(g, el) {
+  document.querySelectorAll('.gender-option').forEach(b => b.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedGender = g;
+}
+
+function submitAppointment() {
+  const name = document.getElementById('p-name').value;
+  const phone = document.getElementById('p-phone').value;
+  const age = document.getElementById('p-age').value;
+  if (!name) { showToast('⚠️ Please enter patient name'); return; }
+  if (!phone) { showToast('⚠️ Please enter phone number'); return; }
+
+  const serial = 'SL-2026-' + String(Math.floor(1000 + Math.random() * 9000)).padStart(4, '0');
+  const date = document.getElementById('appt-date').value;
+  document.getElementById('confirm-serial').textContent = serial;
+  document.getElementById('confirm-details').textContent =
+    `${selectedDoctor.name} | ${date} | ${selectedTime}`;
+  document.getElementById('confirm-phone').textContent = phone;
+
+  document.getElementById('appt-step-3').style.display = 'none';
+  document.getElementById('appt-confirm').style.display = 'block';
+  showToast('✅ Appointment booked successfully!');
+}
+
+function resetAppointment() {
+  apptStep = 1; selectedDoctor = null; selectedTime = null; selectedGender = '';
+  document.getElementById('appt-step-1').style.display = 'block';
+  document.getElementById('appt-step-2').style.display = 'none';
+  document.getElementById('appt-step-3').style.display = 'none';
+  document.getElementById('appt-confirm').style.display = 'none';
+  document.getElementById('appt-doctor').value = '';
+  document.getElementById('selected-doctor-preview').style.display = 'none';
+  document.getElementById('p-name').value = '';
+  document.getElementById('p-phone').value = '';
+  updateStepIndicator(1);
+}
+
+function addToCalendar() {
+  showToast('📅 Calendar event download started!');
+}
+
+// ========== SERIAL ==========
+function initSerialPage() {
+  renderQueueList();
+  if (serialRefreshInterval) clearInterval(serialRefreshInterval);
+}
+
+function renderQueueList() {
+  const el = document.getElementById('queue-list');
+  if (!el) return;
+  el.innerHTML = mockSerials.map(s => `
+    <div class="serial-card" style="border-left-color: ${s.status === 'called' ? 'var(--green)' : s.status === 'done' ? 'var(--gray-200)' : 'var(--orange)'}">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <div>
+          <div style="font-weight: 700; color: var(--navy); margin-bottom: 2px;">${s.serial}</div>
+          <div style="font-size: 13px; color: var(--gray-600);">${s.name} | ${s.time}</div>
+        </div>
+        <span class="status-badge ${s.status === 'done' ? 'badge-done' : s.status === 'called' ? 'badge-called called-pulse' : 'badge-waiting'}">
+          ${s.status === 'done' ? '✅ Done' : s.status === 'called' ? '🟢 Called' : '🟡 Waiting'}
+        </span>
+      </div>
+    </div>
+  `).join('');
+}
+
+function checkSerial() {
+  const val = document.getElementById('serial-input').value.trim().toUpperCase();
+  if (!val) { showToast('⚠️ Please enter a serial or phone number'); return; }
+  
+  const found = mockSerials.find(s => s.serial === val || val === s.phone.replace(/-/g, '')) || mockSerials[2];
+  
+  document.getElementById('s-serial-num').textContent = found.serial;
+  document.getElementById('s-patient-name').textContent = found.name;
+  document.getElementById('s-doctor').textContent = found.doctor;
+  document.getElementById('s-datetime').textContent = 'Today | ' + found.time;
+  
+  const badge = document.getElementById('s-status-badge');
+  if (found.status === 'called') {
+    badge.className = 'status-badge badge-called';
+    badge.textContent = '🟢 Currently Called';
+    document.getElementById('queue-position').textContent = '1';
+    document.getElementById('wait-time').textContent = '~0';
+  } else if (found.status === 'done') {
+    badge.className = 'status-badge badge-done';
+    badge.textContent = '✅ Completed';
+    document.getElementById('queue-position').textContent = '-';
+    document.getElementById('wait-time').textContent = '0';
+  } else {
+    badge.className = 'status-badge badge-waiting';
+    badge.textContent = '🟡 Waiting';
+    document.getElementById('queue-position').textContent = found.queue || '3';
+    document.getElementById('wait-time').textContent = '~' + ((found.queue || 3) * 15);
+  }
+  
+  document.getElementById('serial-results').style.display = 'block';
+  startCountdown();
+}
+
+function startCountdown() {
+  if (serialRefreshInterval) clearInterval(serialRefreshInterval);
+  serialCountdown = 30;
+  const el = document.getElementById('refresh-countdown');
+  serialRefreshInterval = setInterval(() => {
+    serialCountdown--;
+    if (el) el.textContent = `Next refresh in: ${serialCountdown}s`;
+    if (serialCountdown <= 0) {
+      serialCountdown = 30;
+      if (el) el.textContent = 'Refreshing...';
+    }
+  }, 1000);
+}
+
+// ========== REPORTS ==========
+function searchReports() {
+  const name = document.getElementById('r-name').value;
+  const phone = document.getElementById('r-phone').value;
+  if (!name || !phone) { showToast('⚠️ Please enter name and phone number'); return; }
+  document.getElementById('report-results').style.display = 'block';
+  showToast('🔒 Enter your PIN to access reports');
+}
+
+function verifyPin() {
+  const pin = document.getElementById('pin-input').value;
+  if (pin === '1234' || pin.length === 4) {
+    reportsUnlocked = true;
+    document.getElementById('pin-section').style.display = 'none';
+    const el = document.getElementById('reports-list');
+    el.style.display = 'block';
+    el.innerHTML = mockReports.map((r, i) => `
+      <div class="report-card">
+        <div class="report-info">
+          <div class="report-icon ${r.status === 'Ready' ? 'report-status-ready' : 'report-status-processing'}">${r.icon}</div>
+          <div>
+            <div style="font-weight: 700; color: var(--navy); margin-bottom: 4px;">${r.name}</div>
+            <span style="font-size: 12px; padding: 2px 10px; border-radius: 10px; font-weight: 600; ${r.status === 'Ready' ? 'background: rgba(16,185,129,0.1); color: var(--green)' : 'background: rgba(245,158,11,0.1); color: var(--yellow)'}">
+              ${r.status === 'Ready' ? '✅ Ready' : '⏳ Processing'}
+            </span>
+          </div>
+        </div>
+        ${r.status === 'Ready'
+          ? `<button class="download-btn" onclick="downloadReport('${r.name}')">📥 Download PDF</button>`
+          : `<span style="font-size: 12px; color: var(--gray-600);">Please check later</span>`
+        }
+      </div>
+    `).join('');
+    showToast('🔓 Reports unlocked successfully!');
+  } else {
+    showToast('❌ Invalid PIN. Try: 1234 for demo');
+  }
+}
+
+function downloadReport(name) {
+  showToast(`📥 Downloading: ${name}`);
+}
+
+// ========== CONTACT ==========
+function sendMessage() {
+  showToast('✅ Message sent! We\'ll contact you shortly.');
+}
+
+function callHotline() {
+  showToast('📞 Calling: 01689-464646');
+  window.location.href = 'tel:+8801689464646';
+}
+
+// ========== TOAST ==========
+function showToast(msg) {
+  const existing = document.querySelector('.toast');
+  if (existing) existing.remove();
+  const t = document.createElement('div');
+  t.className = 'toast';
+  t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 3100);
+}
+
+// ========== INIT ==========
+window.addEventListener('load', () => {
+  // Home doctors
+  renderDoctors('home-doctors', doctors);
+
+  // Appointment doctor dropdown
+  updateDoctorDropdown();
+  document.getElementById('appt-doctor').addEventListener('change', onDoctorSelect);
+
+  // Set min date for appointment
+  const dateInput = document.getElementById('appt-date');
+  if (dateInput) {
+    const today = new Date().toISOString().split('T')[0];
+    dateInput.min = today;
+    dateInput.value = today;
+    generateTimeSlots();
+  }
+});
+</script>
+</body>
+</html>
